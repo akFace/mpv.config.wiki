@@ -1,5 +1,7 @@
 # Shader / Video Filter Selection Guide
 
+> Note: This document was translated by AI-translated and may contain some inaccuracies.
+
 When mpv starts, video enhancement shaders and frame interpolation are **disabled by default**. They are enabled only when the user explicitly selects an option.
 
 ```text
