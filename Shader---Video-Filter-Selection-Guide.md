@@ -1,6 +1,8 @@
 
 # Shader / Video Filter Selection Guide
 
+> Note: This document was translated by AI-translated and may contain some inaccuracies.  👉 [Source](https://github.com/akFace/mpv.config/wiki/%E8%A7%86%E9%A2%91%E6%BB%A4%E9%95%9C%E9%80%89%E6%8B%A9%E6%8C%87%E5%8D%97)
+
 ## Default mpv Behavior
 
 When mpv starts, video enhancement filters and frame interpolation are **disabled by default**. They are only enabled when the user manually selects them.
