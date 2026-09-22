@@ -1,178 +1,237 @@
+
 # Shader / Video Filter Selection Guide
 
-> Note: This document was translated by AI-translated and may contain some inaccuracies.
+## Default mpv Behavior
 
-When mpv starts, video enhancement shaders and frame interpolation are **disabled by default**. They are enabled only when the user explicitly selects an option.
+When mpv starts, video enhancement filters and frame interpolation are **disabled by default**. They are only enabled when the user manually selects them.
+Default mpv startup:
 
-```text
-mpv startup defaults:
-      ┌──────────────┐
-      │ Normal       │
-      │ playback     │
-      │ No Anime4K   │
-      │ No frame     │
-      │ interpolation│
-      │ No shader    │
-      │ chain        │
-      └──────────────┘
-               │
-               │ User explicitly selects an option
-               │ from the right-click context menu
-               ↓
-      ┌───────────────────┐
-      │ Video Enhancement │
-      ├───────────────────┤
-      │ Anime4K HQ/Fast    │
-      │ ArtCNN + RAVU      │
-      │ FSRCNNX            │
-      │ SSim               │
-      │ RAVU               │
-      │ NNEDI3             │
-      │ CFL                │
-      │ FSR                │
-      │ Sharpen            │
-      └───────────────────┘
+```
+  ┌──────────────┐
+  │ mpv Play     │
+  │ No Anime4K   │
+  │ No Frame     │
+  │ Interpolation│
+  │ No Shader    │
+  │ Chain        │
+  └──────────────┘
+          │
+          │ User actively selects from right-click menu
+          ↓
+  ┌───────────────────┐
+  │ Video Enhancement │
+  ├───────────────────┤
+  │ Anime4K HQ/Fast   │
+  │ FSRCNNX           │
+  │ ArtCNN            │
+  │ CuNNy             │
+  │ NNEDI3            │
+  │ CFL               │
+  │ FSR               │
+  │ Sharpen           │
+  └───────────────────┘
 ```
 
-> **Note:** The recommendations below were organized by ChatGPT based on the Shader / combination options currently provided in this project's `input.conf`. Actual results can vary significantly depending on the source video, encoding quality, original resolution, and display device. In practice, it is recommended to compare different options using A/B testing.
+> **Note:** The following recommendations are AI-organized based on the Shader presets and combinations currently provided in this project's `input.conf`.  
+> Actual results can vary significantly depending on the video source, encoding quality, original resolution, and display hardware. It is recommended to compare different options during playback.
 
-## Filter / Preset Overview
+# MPV Video Enhancement Shader Combination Analysis
 
-| Filter / Preset | Main Purpose | Processing Target | Key Characteristics | Best For | Image Characteristics | GPU Load | Rating |
-|---|---|---|---|---|---|---|---|
-| Anime4K Mode A/B/C – HQ | Anime enhancement + upscaling | Luma / image detail | Multi-stage anime optimization using CNN + Restore + Upscale | 720p / 1080p anime → 4K | Strong detail enhancement, sharp lines | 🔴 High | ⭐⭐⭐⭐⭐ |
-| Anime4K Mode A/B/C – Fast | Anime enhancement + upscaling | Luma / image detail | Lightweight version of HQ with reduced model complexity | Mid-/low-end GPU + anime | Close to HQ, but slightly lower detail and stability | 🟡 Medium | ⭐⭐⭐⭐½ |
-| Anime4K A+A / B+B / C+A | Anime enhancement combination | Luma | Multi-stage / multi-model combinations with stronger enhancement | Low-resolution, soft, or blurry anime | Stronger processing, but more prone to over-processing | 🔴 High | ⭐⭐⭐⭐ |
-| A4K-DTDD | Anime line restoration | Luma | Darken + Thin + Denoise + Deblur | Older or low-bitrate anime | Strengthens lines while reducing noise and blur | 🟡–🔴 | ⭐⭐⭐⭐½ |
-| Anime4K Restore | Detail restoration | Luma | CNN Restore; not primarily intended for upscaling | Soft-looking 1080p anime | More natural than simple sharpening | 🟡 Medium | ⭐⭐⭐⭐⭐ |
-| Anime4K Upscale | Anime upscaling | Luma | CNN / GAN ×2 upscaling | Anime with insufficient resolution | Noticeable detail enhancement | 🟡–🔴 | ⭐⭐⭐⭐½ |
-| ArtCNN + RAVU | General-purpose upscaling | Luma + Resize | CNN reconstruction + RAVU for final scaling | Live action / anime / games | Sharp with good naturalness | 🔴 High | ⭐⭐⭐⭐⭐ |
-| ArtCNN + RAVU R2 | High-quality general upscaling | Luma + Resize | High-quality CNN + RAVU | 720p / 1080p → 4K | Rich detail, relatively natural | 🔴 High | ⭐⭐⭐⭐⭐ |
-| ArtCNN + RAVU R3 | High-quality general upscaling | Luma + Resize | More quality-oriented RAVU pipeline | High-quality sources | Clear and sharp | 🔴 High | ⭐⭐⭐⭐⭐ |
-| ArtCNN + RAVU LITE R4 | Lightweight general upscaling | Luma + Resize | Reduced computational load | Moderate GPU performance | Good balance between quality and performance | 🟡 Medium | ⭐⭐⭐⭐½ |
-| FSRCNNX + SSimDownscaler + KrigBilateral | General-purpose upscaling | Luma + Chroma / Resize | CNN + high-quality scaling + edge-aware processing | Live action, anime, older video | Sharp with noticeable detail enhancement | 🔴 High | ⭐⭐⭐⭐½ |
-| FSRCNNX | Luma upscaling | Luma | Classic CNN ×2 | 720p / 1080p → higher resolution | Sharp and relatively efficient | 🟡–🔴 | ⭐⭐⭐⭐½ |
-| SSimSuperRes + SSimDownscaler | Structural reconstruction + upscaling | Luma / image structure | Reconstruction based on structural similarity | Live action, movies, general video | Natural, with less obvious AI character | 🔴 High | ⭐⭐⭐⭐½ |
-| RAVU Zoom R2 | High-quality scaling | Luma / Resize | High-quality traditional scaling approach | General video | Natural with stable edges | 🟡–🔴 | ⭐⭐⭐⭐½ |
-| RAVU Zoom R3 | High-quality scaling | Luma / Resize | Higher-quality scaling approach | High-quality sources | Natural with good detail preservation | 🔴 High | ⭐⭐⭐⭐½ |
-| RAVU Lite R4 | Lightweight high-quality scaling | Luma / Resize | Performance-optimized version | Mid-/low-end GPU | Good performance and natural results | 🟢–🟡 | ⭐⭐⭐⭐ |
-| NNEDI3 | High-quality interpolation / reconstruction | Luma | Traditional edge-directed prediction algorithm | Older video, anime, natural reconstruction | Natural, with little AI character | 🔴 High | ⭐⭐⭐⭐ |
-| CFL Prediction | Chroma reconstruction | Chroma | Predicts Chroma using Luma information | 4:2:0 video, color edges | Improves chroma detail | 🟡 Medium | ⭐⭐⭐⭐⭐ |
-| KrigBilateral | Chroma / edge reconstruction | Chroma / Resize | Kriging + bilateral edge-aware processing | General video | Smoother edges and good color reconstruction | 🟡–🔴 | ⭐⭐⭐⭐½ |
-| FSR EASU | High-quality spatial upscaling | Resize | AMD Edge-Adaptive Spatial Upsampling | Limited GPU performance, real-time playback | Strong quality/performance balance | 🟢 Low | ⭐⭐⭐⭐ |
-| Adaptive Sharpen | Final sharpening | Output | Adaptive sharpening based on local structure | Slightly soft video | Adds perceived clarity | 🟢 Low | ⭐⭐⭐⭐ |
-| Anime4K Denoise / Deblur | Denoising / deblurring | Luma | Optimized for anime content | Old or heavily compressed anime | Reduces noise and restores lines | 🟡 Medium | ⭐⭐⭐⭐ |
+> Performance levels are categorized as: **Low / Medium / High / Extreme**.  
+> These are estimated based on the relative GPU load when outputting 4K video on mid-range GPUs such as GTX 1660 / RTX 3050.
 
-## Anime4K GPU Tier Guide
+---
 
-### Higher-performance GPUs
+# 1. Shader Combination Quick Reference
 
-Suitable for GPUs such as **GTX 1080, RTX 2070, RTX 3060, RX 590, Vega 56, RX 5700 XT, RX 6600 XT**, and above.
+## 1. Anime4K Series
 
-`Alt+xx` indicates the keyboard shortcut. The same options can also be selected from the right-click context menu.
+| Menu Name | Included Shader | Function | Recommended Content | Performance |
+| :--- | :--- | :--- | :--- | :--- |
+| **Mode A (HQ)** | Clamp_Highlights + Restore_CNN_VL + Upscale_CNN_x2_VL + AutoDownscalePre_x2/x4 + Upscale_CNN_x2_M | Line reconstruction + high-quality upscaling | Anime | High |
+| **Mode B (HQ)** | Same as above, with Restore_CNN_Soft_VL | Softer reconstruction + upscaling | Anime (soft line style) | High |
+| **Mode C (HQ)** | Clamp_Highlights + Upscale_Denoise_CNN_x2_VL + AutoDownscalePre + Upscale_CNN_x2_M | Denoising + upscaling | Anime (noisy sources) | High |
+| **Mode A+A (HQ)** | Mode A + additional Restore_CNN_M layer | Secondary reconstruction | Anime (maximum line restoration) | Extreme |
+| **Mode B+B (HQ)** | Mode B + additional Restore_CNN_Soft_M layer | Secondary soft reconstruction | Anime | Extreme |
+| **Mode C+A (HQ)** | Denoising upscale + additional reconstruction | Noise reduction + reconstruction | Anime | Extreme |
+| **Mode A (Fast)** | Clamp_Highlights + Restore_CNN_M + Upscale_CNN_x2_M + AutoDownscalePre + Upscale_CNN_x2_S | Lightweight line reconstruction + upscale | Anime | Medium |
+| **Mode B (Fast)** | Same as above, with Restore_CNN_Soft_M | Lightweight soft reconstruction | Anime | Medium |
+| **Mode C (Fast)** | Denoising upscale + lightweight upscale | Anime | Medium |
+| **A4K-DTDD** | Denoise_Bilateral + Deblur_DoG + Thin_HQ + Darken_HQ | Denoising, deblur, thinning, darkening | Anime post-processing | Medium |
 
-```text
-Alt+F1   Anime4K: Mode A (HQ)
-Alt+F2   Anime4K: Mode B (HQ)
-Alt+F3   Anime4K: Mode C (HQ)
-Alt+F4   Anime4K: Mode A+A (HQ)
-Alt+F5   Anime4K: Mode B+B (HQ)
-Alt+F6   Anime4K: Mode C+A (HQ)
+> **Note:** Anime4K is mainly designed for animated content.  
+> Applying it to live-action video may create a "painted" or "plastic" appearance, so it is generally not recommended for real-world footage.
+
+---
+
+## 2. FSRCNNX Series
+
+| Menu Name | Included Shader | Function | Recommended Content | Performance |
+| :--- | :--- | :--- | :--- | :--- |
+| **FSRCNNX/2x2+Krig** | FSRCNNX_x2_2_12_0_4_1_v1_fastv2 + KrigBilateral | Lightweight luma upscale + chroma upscale | Live-action / General | Low |
+| **FSRCNNX/2x8+Krig** | FSRCNNX_x2_8_0_4_1 + KrigBilateral | Medium luma upscale + chroma upscale | Live-action / General | Medium |
+| **FSRCNNX/2x16+SSim+Krig** | FSRCNNX_x2_16_0_4_1 + SSimSuperRes_RT + KrigBilateral | High-quality upscale + post-processing correction + chroma processing | Live-action / General | High |
+| **FSRCNNX/2x56+SSim+Krig** | FSRCNNX_x2_56_16_4_1 + SSimSuperRes_RT + KrigBilateral | Maximum quality upscale + post-processing + chroma processing | Live-action (high-end systems) | Extreme |
+
+> FSRCNNX is a general-purpose CNN upscaler.  
+> It usually produces natural results on live-action content and is one of the preferred choices for real-world video sources.
+
+## 3. ArtCNN Series
+
+| Menu Name | Included Shader | Function | Recommended Content | Performance |
+| :--- | :--- | :--- | :--- | :--- |
+| **ArtCNN/16+SSim** | CfL_Prediction + ArtCNN_C4F16 + SSimSuperRes_RT | Chroma processing + luma upscale + post-processing | Anime / Live-action | Medium |
+| **ArtCNN/16+RAVU-ZOOM-R2** | CfL_Prediction + ArtCNN_C4F16 + ravu_zoom_r2 | Chroma processing + luma upscale + RAVU scaling | Anime / Live-action | Medium |
+| **ArtCNN/32+RAVU-ZOOM-R3** | CfL_Prediction + ArtCNN_C4F32 + ravu-zoom-ar-r3.hook | High-quality luma upscale + RAVU | Anime / Live-action | High |
+| **ArtCNN/32+RAVU-LITE-R4** | CfL_Prediction + ArtCNN_C4F32_DS + ravu-lite-ar-r4.hook | High-quality denoising upscale + lightweight RAVU | Anime / Live-action | High |
+
+> ArtCNN is a newer luma upscaler.  
+> C4F32 provides higher quality than C4F16 but requires more GPU resources. It is suitable for users who prioritize image quality and have a capable GPU.
+
+---
+
+## 4. CuNNy Series
+
+| Menu Name | Included Shader | Function | Recommended Content | Performance |
+| :--- | :--- | :--- | :--- | :--- |
+| **CuNNy/faster** | CfL_Prediction + CuNNy-faster-DS | Extremely lightweight upscale | Anime | Low |
+| **CuNNy/fast** | CfL_Prediction + CuNNy-fast-DS | Lightweight upscale | Anime | Low |
+| **CuNNy/2x12** | CfL_Prediction + CuNNy-2x12-DS | Entry-level upscale | Anime | Low |
+| **CuNNy/3x12** | CfL_Prediction + CuNNy-3x12-DS | Low-end upscale | Anime | Medium |
+| **CuNNy/4x12** | CfL_Prediction + CuNNy-4x12-DS | Mid-low range upscale | Anime | Medium |
+| **CuNNy/4x16** | CfL_Prediction + CuNNy-4x16-DS | Balanced upscale | Anime | Medium |
+| **CuNNy/4x24** | CfL_Prediction + CuNNy-4x24-DS | Mid-high range upscale | Anime | High |
+| **CuNNy/4x32** | CfL_Prediction + CuNNy-4x32-DS | High-end upscale | Anime | High |
+| **CuNNy/8x32** | CfL_Prediction + CuNNy-8x32-DS | Maximum quality upscale | Anime | Extreme |
+| **dp4a Version** | Same as above, located in `CuNNy/dp4a/`, filenames contain `-Q` | Uses Vulkan dp4a instructions for acceleration | Anime | One level lower than standard version |
+
+> CuNNy models are mainly trained for visual novels and anime content.  
+> Results on live-action footage may not be as good as FSRCNNX / ArtCNN.
+
+> **The dp4a version requires `vo=gpu-next` + `gpu-api=vulkan` and hardware support for dp4a.**
+
+---
+
+## 5. Individual Shader Options
+
+| Menu Name | Shader | Function | Performance |
+| :--- | :--- | :--- | :--- |
+| LUMA: NNEDI3 | nnedi3_nns128_win8x4 | Edge-directed luma upscaling | Medium |
+| LUMA: FSRCNNX | FSRCNNX_x2_16_0_4_1 | Luma upscaling | High |
+| SSimSuperRes_RT | SSimSuperRes_RT | Post-processing sharpening correction | Medium |
+| SSimDownscaler_RT | SSimDownscaler_RT | Downscaling (high → low resolution) | Medium |
+| CHROMA: CFL_RT | CfL_Prediction_RT | Chroma upscaling | Low |
+| AMD: FSR_EASU_RT | AMD_FSR_EASU_rgb_RT | AMD FSR upscaling | Low |
+| Anime4K: Reconstruction | Anime4K_Restore_CNN_M | Line reconstruction | Medium |
+| Anime4K: Upscaling | Anime4K_Upscale_GAN_x2_M | GAN-based upscaling | High |
+| OUTPUT: Adaptive Sharpen_RT | adaptive_sharpen_RT | Adaptive sharpening | Low |
+
+---
+
+# 2. Scene Recommendation Guide
+
+## 🎨 Anime
+
+| Source → Output | Recommended Combination | Reason | Performance |
+| :--- | :--- | :--- | :--- |
+| **720p → 4K** | Anime4K Mode A (HQ) or Mode B (HQ) | Requires strong line reconstruction for 3x scaling; HQ provides the best results | High |
+| **720p → 4K (limited performance)** | Anime4K Mode A (Fast) | Keeps the main reconstruction logic while reducing CNN complexity | Medium |
+| **720p → 4K (maximum quality)** | ArtCNN/32+RAVU-ZOOM-R3 or CuNNy/8x32 | Newer AI upscaling methods with richer details | High ~ Extreme |
+| **1080p → 4K** | Anime4K Mode A (HQ) or Mode B (HQ) | 2x scaling; HQ is sufficient, Fast also works | High / Medium |
+| **1080p → 4K (balanced)** | ArtCNN/16+SSim or CuNNy/4x16 | Balance between quality and performance | Medium |
+| **1080p → 4K (efficiency)** | CuNNy/2x12 or CuNNy/fast | Low overhead, suitable for daily use | Low |
+
+---
+
+## 🎬 Live-action
+
+| Source → Output | Recommended Combination | Reason | Performance |
+| :--- | :--- | :--- | :--- |
+| **720p → 4K** | FSRCNNX/2x16+SSim+Krig | High-quality upscale + post-processing correction, maintains natural textures | High |
+| **720p → 4K (balanced)** | FSRCNNX/2x8+Krig | Moderate scaling with good performance efficiency | Medium |
+| **720p → 4K (performance priority)** | FSRCNNX/2x2+Krig | Lightweight upscale suitable for weaker GPUs | Low |
+| **1080p → 4K** | FSRCNNX/2x8+Krig or FSRCNNX/2x16+SSim+Krig | 2x scaling; 2x8 is usually sufficient, 2x16 provides sharper results | Medium / High |
+| **1080p → 4K (quality focused)** | ArtCNN/32+RAVU-LITE-R4 | Preserves natural textures with moderate denoising | High |
+| **1080p → 4K (efficiency)** | FSRCNNX/2x2+Krig or CuNNy/4x12 | Low overhead with natural results | Low ~ Medium |
+
+> **Anime4K is not recommended for live-action content:**  
+> Its reconstruction and denoising algorithms are optimized for animation. On real-world footage, it may create an artificial painted appearance and remove skin texture details.
+
+---
+
+# 3. Performance Usage Summary
+
+| Level | Typical Combinations | Recommended GPUs |
+| :--- | :--- | :--- |
+| **Low** | CuNNy/faster, CuNNy/fast, CuNNy/2x12, FSRCNNX/2x2+Krig, CfL_Prediction, adaptive_sharpen | GTX 1050 / Integrated Graphics |
+| **Medium** | Anime4K Fast series, CuNNy/3x12~4x16, FSRCNNX/2x8+Krig, ArtCNN/16+SSim | GTX 1660 / RTX 3050 |
+| **High** | Anime4K HQ series, CuNNy/4x24~4x32, FSRCNNX/2x16+SSim+Krig, ArtCNN/32+RAVU | RTX 3060 / RTX 4060 |
+| **Extreme** | Anime4K Mode A+A/B+B/C+A (HQ), CuNNy/8x32, FSRCNNX/2x56+SSim+Krig, ArtCNN/32+RAVU-ZOOM-R3 | RTX 4070 and above |
+
+> **dp4a versions** (`CuNNy/dp4a/*-Q`) are usually around 20%~50% faster than standard versions with the same model size, but require Vulkan support and compatible hardware.
+
+---
+
+## 4. General Recommendations
+
+1. **Prioritize chroma upscaling**:  
+   Place `CfL_Prediction` or `KrigBilateral` at the beginning of the shader chain to improve color edge quality.
+
+2. **Use only one luma upscaler**:  
+   Do not use ArtCNN + RAVU luma upscaling at the same time, as this causes redundant processing and unnecessary performance overhead.
+
+3. **Apply post-processing after upscaling**:  
+   `SSimSuperRes_RT` and `adaptive_sharpen_RT` are used to correct artifacts introduced after upscaling.
+
+4. **Use downscaling only for high → low resolution conversion**:  
+   `SSimDownscaler_RT` is suitable for playing 4K sources on 1080p displays. It is not intended for low → 4K upscaling.
+
+5. **Anime4K Clamp_Highlights behavior**:  
+   Under `vo=gpu-next`, `Clamp_Highlights` may cause the image to appear darker.  
+   Adding `linear-downscaling=no` can be used as a workaround.
+
+6. **dp4a requires Vulkan**:  
+   When using the CuNNy dp4a version, set:
 ```
 
-### Lower-performance GPUs
+gpu-api=vulkan
+gpu-context=winvk
 
-Suitable for GPUs such as **GTX 980, GTX 1060, RX 570**, and below.
-
-```text
-Alt+F7   Anime4K: Mode A (Fast)
-Alt+F8   Anime4K: Mode B (Fast)
-Alt+F9   Anime4K: Mode C (Fast)
-Alt+F10  Anime4K: Mode A+A (Fast)
-Alt+11   Anime4K: Mode B+B (Fast)
-Alt+F12  Anime4K: Mode C+A (Fast)
 ```
 
-> **Note:** These GPU tiers are approximate guidelines rather than strict hardware requirements. Actual performance depends on the GPU, driver, mpv configuration, output resolution, shader chain, and source video.
+7. **Real-time switching and comparison**:  
+Different shader combinations can be quickly compared using shortcuts configured in `input.conf` (such as `Alt+F1~F12`).  
+Press `Shift+I`, then press `2` to view frame timing information and confirm whether the shader is active.
 
-## Which Preset Should You Choose?
+### Shader Usage Notes
 
-| Scenario | First Choice | Second Choice |
-|---|---|---|
-| 480p anime → 4K | **Anime4K HQ** | **A4K-DTDD** |
-| 720p anime → 4K | **Anime4K HQ** | **ArtCNN + RAVU** |
-| 1080p anime → 4K | **Anime4K** | **ArtCNN + RAVU** |
-| 720p live action → 4K | **ArtCNN + RAVU** | **SSimSuperRes** |
-| 1080p live action → 4K | **ArtCNN + RAVU** | **SSimSuperRes** |
-| 720p old movie → 4K | **SSim / RAVU** | **FSRCNNX** |
-| Old anime | **A4K-DTDD** | **Anime4K Restore** |
-| High-quality Blu-ray anime | **Anime4K / RAVU** | **ArtCNN** |
-| High-quality Blu-ray live action | **ArtCNN + RAVU** | **RAVU** |
-| Moderate GPU performance | **RAVU Lite** | **FSR EASU** |
-| Low-end GPU | **FSR EASU** | **RAVU Lite** |
-| Natural-looking output | **RAVU / SSim** | **NNEDI3** |
-| Maximum detail | **ArtCNN + RAVU** | **Anime4K HQ** |
-| Only need to improve color edges | **CFL Prediction** | **KrigBilateral** |
-| Image still looks slightly soft | **Adaptive Sharpen** | — |
-| Native 4K | **Disable upscaling** | — |
+1. **Do not stack all shaders together.**
 
-## Quick Selection by Problem
-
-| Problem | Consider First | Reason |
-|---|---|---|
-| 720p anime looks too blurry | **Anime4K HQ** | Designed to enhance anime lines and details, making it suitable for lower-resolution anime |
-| 1080p anime → 4K | **Anime4K HQ / ArtCNN + RAVU** | The two approaches have different characteristics; compare them with A/B testing |
-| Old anime has soft or blurry lines | **A4K-DTDD** | Combines Darken, Thin, Deblur, and Denoise for line restoration |
-| Anime is already clear but has low resolution | **Anime4K Upscale** | Focuses on upscaling without necessarily requiring the full Restore pipeline |
-| Anime has compression artifacts or blur | **Anime4K Restore** | Focuses more on detail restoration than simple upscaling |
-| 720p live action → 4K | **ArtCNN + RAVU** | More general-purpose and not limited to anime |
-| 1080p live action → 4K | **ArtCNN + RAVU** | Well suited to live action, movies, and other general content |
-| Prefer a natural look and dislike an obvious AI look | **RAVU / SSim** | More oriented toward traditional scaling or structural reconstruction, often producing a more natural appearance |
-| Very powerful GPU and high image quality is the priority | **ArtCNN + RAVU / Anime4K HQ** | Can handle more computationally intensive processing |
-| Average GPU | **RAVU Lite / FSR EASU** | Good balance between image quality and performance |
-| Very weak GPU | **FSR EASU** | Low computational cost and suitable for real-time playback |
-| Insufficient Luma detail | **FSRCNNX / ArtCNN / NNEDI3** | Primarily targets Luma detail and upscaling |
-| Blurry color edges | **CFL Prediction** | Uses Luma information to improve Chroma detail |
-| Image is only slightly soft | **Adaptive Sharpen** | Suitable as a final, light sharpening step |
-| Old video has significant noise | **Anime4K Denoise / KrigBilateral** | Intended for denoising and edge/chroma processing respectively |
-| Native 4K source | **Usually no upscaling needed** | The source already matches the target resolution, so additional upscaling generally provides limited benefit |
-
-## Shader Usage Notes
-
-### 1. Do not stack every shader together
-
-Some options in this project are already complete processing chains, for example:
+   Some presets in this project are already complete processing pipelines, for example:
 
 ```text
-ArtCNN + RAVU
-FSRCNNX + SSimDownscaler + KrigBilateral
-SSimSuperRes + SSimDownscaler
-Anime4K Mode A/B/C
+   ArtCNN + RAVU
+   FSRCNNX + SSimDownscaler + KrigBilateral
+   Anime4K Mode A/B/C
 ```
 
-Treat these as **complete presets** and choose one appropriate chain rather than repeatedly stacking all of their individual components.
+These should be treated as complete solutions and selected individually, rather than repeatedly stacking all components together.
 
-### 2. Higher resolution does not automatically mean better quality
+2. **Higher resolution does not always mean better super-resolution.**
 
-Native 4K video usually does not need additional upscaling. Likewise, high-bitrate, high-quality sources do not necessarily benefit from aggressive AI upscaling.
+   Native 4K videos usually do not require additional upscaling.
+   High-bitrate and high-quality sources may also not benefit from aggressive AI super-resolution processing.
 
-### 3. A blurrier image does not necessarily require a stronger shader
+3. **A blurrier image does not always require a stronger shader.**
 
-For low-bitrate, heavily compressed, or noisy video, aggressive upscaling may also enhance compression blocks, noise, and other artifacts. In these cases, a restoration, denoising, or structural-reconstruction approach may be more appropriate.
+   For low-bitrate, heavily compressed, or noisy videos, powerful upscaling may enhance compression blocks, noise, and artifacts together with details.
+   In such cases, restoration, denoising, or structural reconstruction approaches may provide better results.
 
-### 4. Actual results depend heavily on source quality
+4. **The actual effect of different shaders depends heavily on source quality.**
 
-The same shader can behave very differently on anime, live action, and game footage. In practice, first choose a suitable approach based on the video type and GPU performance, then compare the results using A/B testing.
+   The same shader can perform very differently on anime, live-action footage, and game content.
+   In practice, choose shaders based on video type and GPU performance first, then perform A/B comparisons to find the most suitable combination.
 
-## Practical Rule of Thumb
 
-- **Anime:** Start with Anime4K.
-- **General-purpose live action / movies:** Start with ArtCNN + RAVU.
-- **Natural-looking scaling:** Try RAVU or SSim.
-- **Older or degraded anime:** Try A4K-DTDD or Anime4K Restore.
-- **Limited GPU performance:** Try RAVU Lite or FSR EASU.
-- **Chroma/color-edge problems:** Try CFL Prediction.
-- **Slightly soft output:** Add Adaptive Sharpen as a final step.
-- **Native 4K:** Usually leave upscaling disabled.
 
-> **Final recommendation:** There is no universally optimal shader. Source quality, content type, target resolution, display characteristics, and GPU performance all affect the result. The tables above are intended as practical starting points; for the best result, compare suitable presets on the actual video you are watching.
+
