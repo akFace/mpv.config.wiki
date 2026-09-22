@@ -137,11 +137,12 @@ Default mpv startup:
 | Source → Output | Recommended Combination | Reason | Performance |
 | :--- | :--- | :--- | :--- |
 | **720p → 4K** | Anime4K Mode A (HQ) or Mode B (HQ) | Requires strong line reconstruction for 3x scaling; HQ provides the best results | High |
-| **720p → 4K (limited performance)** | Anime4K Mode A (Fast) | Keeps the main reconstruction logic while reducing CNN complexity | Medium |
-| **720p → 4K (maximum quality)** | ArtCNN/32+RAVU-ZOOM-R3 or CuNNy/8x32 | Newer AI upscaling methods with richer details | High ~ Extreme |
+| **720p → 4K (limited performance)** | Anime4K Mode A/B/C (Fast) | Keeps the main reconstruction logic while reducing CNN complexity | Medium |
+
 | **1080p → 4K** | Anime4K Mode A (HQ) or Mode B (HQ) | 2x scaling; HQ is sufficient, Fast also works | High / Medium |
-| **1080p → 4K (balanced)** | ArtCNN/16+SSim or CuNNy/4x16 | Balance between quality and performance | Medium |
+| **1080p → 4K (limited performance)** | Anime4K Mode A/B/C (Fast) | Keeps the main reconstruction logic while reducing CNN complexity | Medium |
 | **1080p → 4K (efficiency)** | CuNNy/2x12 or CuNNy/fast | Low overhead, suitable for daily use | Low |
+| **1080p → 4K (maximum quality)** | ArtCNN/4x32 or CuNNy/8x32 | Newer AI upscaling methods with richer details | High ~ Extreme |
 
 ---
 
