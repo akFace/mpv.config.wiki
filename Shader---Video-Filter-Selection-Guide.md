@@ -44,8 +44,36 @@ Default mpv startup:
 
 ---
 
-# 1. Shader Combination Quick Reference
+# 1. Scene Recommendation Guide
 
+## 🎨 Anime
+
+| Source → Output | Recommended Combination | Reason | Performance |
+| :--- | :--- | :--- | :--- |
+| **720p → 4K (Recommend)** | Anime4K Mode A (HQ) or Mode B (HQ) | Requires strong line reconstruction for 3x scaling; HQ provides the best results | High |
+| **720p → 4K (limited performance)** | Anime4K Mode A/B/C (Fast) | Keeps the main reconstruction logic while reducing CNN complexity | Medium |
+| **1080p → 4K (Recommend)** | Anime4K Mode A (HQ) or Mode B (HQ) | 2x scaling; HQ is sufficient, Fast also works | High / Medium |
+| **1080p → 4K (limited performance)** | Anime4K Mode A/B/C (Fast) | Keeps the main reconstruction logic while reducing CNN complexity | Medium |
+| **1080p → 4K (efficiency)** | CuNNy/2x12 or CuNNy/fast | Low overhead, suitable for daily use | Low |
+| **1080p → 4K (maximum quality)** | ArtCNN/4x32 or CuNNy/8x32 | Newer AI upscaling methods with richer details | High ~ Extreme |
+
+---
+
+## 🎬 Live-action
+
+| Source → Output | Recommended Combination | Reason | Performance |
+| :--- | :--- | :--- | :--- |
+| **720p → 4K** | FSRCNNX/2x16+SSim+Krig | High-quality upscale + post-processing correction, maintains natural textures | High |
+| **720p → 4K (balanced)** | FSRCNNX/2x8+Krig | Moderate scaling with good performance efficiency | Medium |
+| **720p → 4K (performance priority)** | FSRCNNX/2x2+Krig | Lightweight upscale suitable for weaker GPUs | Low |
+| **1080p → 4K** | FSRCNNX/2x8+Krig or FSRCNNX/2x16+SSim+Krig | 2x scaling; 2x8 is usually sufficient, 2x16 provides sharper results | Medium / High |
+| **1080p → 4K (quality focused)** | ArtCNN/32+RAVU-LITE-R4 | Preserves natural textures with moderate denoising | High |
+| **1080p → 4K (efficiency)** | FSRCNNX/2x2+Krig or CuNNy/4x12 | Low overhead with natural results | Low ~ Medium |
+
+> **Anime4K is not recommended for live-action content:**  
+> Its reconstruction and denoising algorithms are optimized for animation. On real-world footage, it may create an artificial painted appearance and remove skin texture details.
+
+# 2.Shader Combination Quick Reference
 ## 1. Anime4K Series
 
 | Menu Name | Included Shader | Function | Recommended Content | Performance |
@@ -130,36 +158,6 @@ Default mpv startup:
 
 ---
 
-# 2. Scene Recommendation Guide
-
-## 🎨 Anime
-
-| Source → Output | Recommended Combination | Reason | Performance |
-| :--- | :--- | :--- | :--- |
-| **720p → 4K (Recommend)** | Anime4K Mode A (HQ) or Mode B (HQ) | Requires strong line reconstruction for 3x scaling; HQ provides the best results | High |
-| **720p → 4K (limited performance)** | Anime4K Mode A/B/C (Fast) | Keeps the main reconstruction logic while reducing CNN complexity | Medium |
-| **1080p → 4K (Recommend)** | Anime4K Mode A (HQ) or Mode B (HQ) | 2x scaling; HQ is sufficient, Fast also works | High / Medium |
-| **1080p → 4K (limited performance)** | Anime4K Mode A/B/C (Fast) | Keeps the main reconstruction logic while reducing CNN complexity | Medium |
-| **1080p → 4K (efficiency)** | CuNNy/2x12 or CuNNy/fast | Low overhead, suitable for daily use | Low |
-| **1080p → 4K (maximum quality)** | ArtCNN/4x32 or CuNNy/8x32 | Newer AI upscaling methods with richer details | High ~ Extreme |
-
----
-
-## 🎬 Live-action
-
-| Source → Output | Recommended Combination | Reason | Performance |
-| :--- | :--- | :--- | :--- |
-| **720p → 4K** | FSRCNNX/2x16+SSim+Krig | High-quality upscale + post-processing correction, maintains natural textures | High |
-| **720p → 4K (balanced)** | FSRCNNX/2x8+Krig | Moderate scaling with good performance efficiency | Medium |
-| **720p → 4K (performance priority)** | FSRCNNX/2x2+Krig | Lightweight upscale suitable for weaker GPUs | Low |
-| **1080p → 4K** | FSRCNNX/2x8+Krig or FSRCNNX/2x16+SSim+Krig | 2x scaling; 2x8 is usually sufficient, 2x16 provides sharper results | Medium / High |
-| **1080p → 4K (quality focused)** | ArtCNN/32+RAVU-LITE-R4 | Preserves natural textures with moderate denoising | High |
-| **1080p → 4K (efficiency)** | FSRCNNX/2x2+Krig or CuNNy/4x12 | Low overhead with natural results | Low ~ Medium |
-
-> **Anime4K is not recommended for live-action content:**  
-> Its reconstruction and denoising algorithms are optimized for animation. On real-world footage, it may create an artificial painted appearance and remove skin texture details.
-
----
 
 # 3. Performance Usage Summary
 
