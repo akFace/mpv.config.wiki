@@ -170,6 +170,23 @@ Default mpv startup:
 
 > **dp4a versions** (`CuNNy/dp4a/*-Q`) are usually around 20%~50% faster than standard versions with the same model size, but require Vulkan support and compatible hardware.
 
+### Anime4K / GPU
+- GPU: (Eg. GTX 1080, RTX 2070, RTX 3060, RX 590, Vega 56, 5700XT, 6600XT) 以上  
+   Anime4K: Mode A (HQ)  
+   Anime4K: Mode B (HQ)  
+   Anime4K: Mode C (HQ)  
+   Anime4K: Mode A+A (HQ)  
+   Anime4K: Mode B+B (HQ)  
+   Anime4K: Mode C+A (HQ)
+
+- GPU: (Eg. GTX 980, GTX 1060, RX 570) 以下  
+   Anime4K: Mode A (Fast)  
+   Anime4K: Mode B (Fast)  
+   Anime4K: Mode C (Fast)  
+   Anime4K: Mode A+A (Fast)  
+   Anime4K: Mode B+B (Fast)  
+   Anime4K: Mode C+A (Fast)
+
 ---
 
 ## 4. General Recommendations
