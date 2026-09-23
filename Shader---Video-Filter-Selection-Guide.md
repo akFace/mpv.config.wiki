@@ -181,7 +181,7 @@ Default mpv startup:
    Anime4K: Mode B+B (HQ)  
    Anime4K: Mode C+A (HQ)
 
-- GPU: (Eg. GTX 980, GTX 1060, RX 570) below 
+- GPU: (Eg. GTX 980, GTX 1060, RX 570) below    
    Anime4K: Mode A (Fast)  
    Anime4K: Mode B (Fast)  
    Anime4K: Mode C (Fast)  
