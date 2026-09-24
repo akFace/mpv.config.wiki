@@ -73,90 +73,105 @@ Default mpv startup:
 > **Anime4K is not recommended for live-action content:**  
 > Its reconstruction and denoising algorithms are optimized for animation. On real-world footage, it may create an artificial painted appearance and remove skin texture details.
 
-# 2.Shader Combination Quick Reference
-## 1. Anime4K Series
+## 2. Filter Combination Quick Reference
 
-| Menu Name | Included Shader | Function | Recommended Content | Performance |
+### 1. Anime4K Series
+
+| Menu Name | Included Shaders | Function | Suitable Content | Performance |
 | :--- | :--- | :--- | :--- | :--- |
-| **Mode A (HQ)** | Clamp_Highlights + Restore_CNN_VL + Upscale_CNN_x2_VL + AutoDownscalePre_x2/x4 + Upscale_CNN_x2_M | Line reconstruction + high-quality upscaling | Anime | High |
-| **Mode B (HQ)** | Same as above, with Restore_CNN_Soft_VL | Softer reconstruction + upscaling | Anime (soft line style) | High |
-| **Mode C (HQ)** | Clamp_Highlights + Upscale_Denoise_CNN_x2_VL + AutoDownscalePre + Upscale_CNN_x2_M | Denoising + upscaling | Anime (noisy sources) | High |
-| **Mode A+A (HQ)** | Mode A + additional Restore_CNN_M layer | Secondary reconstruction | Anime (maximum line restoration) | Extreme |
-| **Mode B+B (HQ)** | Mode B + additional Restore_CNN_Soft_M layer | Secondary soft reconstruction | Anime | Extreme |
-| **Mode C+A (HQ)** | Denoising upscale + additional reconstruction | Noise reduction + reconstruction | Anime | Extreme |
-| **Mode A (Fast)** | Clamp_Highlights + Restore_CNN_M + Upscale_CNN_x2_M + AutoDownscalePre + Upscale_CNN_x2_S | Lightweight line reconstruction + upscale | Anime | Medium |
-| **Mode B (Fast)** | Same as above, with Restore_CNN_Soft_M | Lightweight soft reconstruction | Anime | Medium |
-| **Mode C (Fast)** | Denoising upscale + lightweight upscale | Anime | Medium |
-| **A4K-DTDD** | Denoise_Bilateral + Deblur_DoG + Thin_HQ + Darken_HQ | Denoising, deblur, thinning, darkening | Anime post-processing | Medium |
+| **Mode A (HQ)** | Clamp_Highlights + Restore_CNN_VL + Upscale_CNN_x2_VL + AutoDownscalePre_x2/x4 + Upscale_CNN_x2_M | Line restoration + high-quality upscaling | Anime | High |
+| **Mode B (HQ)** | Same as above, Restore_CNN_Soft_VL | Soft restoration + upscaling | Anime (softer lines) | High |
+| **Mode C (HQ)** | Clamp_Highlights + Upscale_Denoise_CNN_x2_VL + AutoDownscalePre_x2/x4 + Upscale_CNN_x2_M | Denoised upscaling | Anime (noisy) | High |
+| **Mode A+A (HQ)** | Mode A plus an extra Restore_CNN_M layer | Secondary restoration | Anime (extreme line emphasis) | Very High |
+| **Mode B+B (HQ)** | Mode B plus an extra Restore_CNN_Soft_M layer | Secondary soft restoration | Anime | Very High |
+| **Mode C+A (HQ)** | Denoised upscaling + extra restoration | Denoise + restoration | Anime | Very High |
+| **Mode A (Fast)** | Clamp_Highlights + Restore_CNN_M + Upscale_CNN_x2_M + AutoDownscalePre_x2/x4 + Upscale_CNN_x2_S | Lightweight line restoration + upscaling | Anime | Medium |
+| **Mode B (Fast)** | Same as above, Restore_CNN_Soft_M | Lightweight soft restoration | Anime | Medium |
+| **Mode C (Fast)** | Clamp_Highlights + Upscale_Denoise_CNN_x2_M + AutoDownscalePre_x2/x4 + Upscale_CNN_x2_S | Denoised upscaling + lightweight upscaling | Anime | Medium |
+| **Mode A+A (Fast)** | Clamp_Highlights + Restore_CNN_M + Upscale_CNN_x2_M + Restore_CNN_S + AutoDownscalePre_x2/x4 + Upscale_CNN_x2_S | Secondary lightweight restoration | Anime | Medium |
+| **Mode B+B (Fast)** | Clamp_Highlights + Restore_CNN_Soft_M + Upscale_CNN_x2_M + AutoDownscalePre_x2/x4 + Restore_CNN_Soft_S + Upscale_CNN_x2_S | Secondary lightweight soft restoration | Anime | Medium |
+| **Mode C+A (Fast)** | Clamp_Highlights + Upscale_Denoise_CNN_x2_M + AutoDownscalePre_x2/x4 + Restore_CNN_S + Upscale_CNN_x2_S | Denoise + lightweight restoration | Anime | Medium |
+| **A4K-DTDD** | Denoise_Bilateral_Mode + Deblur_DoG + Thin_HQ + Darken_HQ | Denoise, deblur, thin, darken | Anime (post-processing) | Medium |
 
-> **Note:** Anime4K is mainly designed for animated content.  
-> Applying it to live-action video may create a "painted" or "plastic" appearance, so it is generally not recommended for real-world footage.
+> **Note**: The Anime4K series tends to produce a "smudged" or "plastic" look on live-action content and is not recommended for live-action.
 
 ---
 
-## 2. FSRCNNX Series
+### 2. FSRCNNX Series
 
-| Menu Name | Included Shader | Function | Recommended Content | Performance |
+| Menu Name | Included Shaders | Function | Suitable Content | Performance |
 | :--- | :--- | :--- | :--- | :--- |
-| **FSRCNNX/2x2+Krig** | FSRCNNX_x2_2_12_0_4_1_v1_fastv2 + KrigBilateral | Lightweight luma upscale + chroma upscale | Live-action / General | Low |
-| **FSRCNNX/2x8+Krig** | FSRCNNX_x2_8_0_4_1 + KrigBilateral | Medium luma upscale + chroma upscale | Live-action / General | Medium |
-| **FSRCNNX/2x16+SSim+Krig** | FSRCNNX_x2_16_0_4_1 + SSimSuperRes_RT + KrigBilateral | High-quality upscale + post-processing correction + chroma processing | Live-action / General | High |
-| **FSRCNNX/2x56+SSim+Krig** | FSRCNNX_x2_56_16_4_1 + SSimSuperRes_RT + KrigBilateral | Maximum quality upscale + post-processing + chroma processing | Live-action (high-end systems) | Extreme |
+| **FSRCNNX/2x2+Krig** | FSRCNNX_x2_2_12_0_4_1_v1_fastv2 + KrigBilateral | Lightweight luma upscaling + chroma upscaling | Live Action / General | Low |
+| **FSRCNNX/2x8+Krig** | FSRCNNX_x2_8_0_4_1 + KrigBilateral | Medium luma upscaling + chroma upscaling | Live Action / General | Medium |
+| **FSRCNNX/2x16+SSim+Krig** | FSRCNNX_x2_16_0_4_1 + SSimSuperRes_RT + KrigBilateral | High-quality upscaling + post-process correction + chroma | Live Action / General | High |
+| **FSRCNNX/2x56+SSim+Krig** | FSRCNNX_x2_56_16_4_1 + SSimSuperRes_RT + KrigBilateral | Ultimate-quality upscaling + post-process + chroma | Live Action (High-end) | Very High |
 
-> FSRCNNX is a general-purpose CNN upscaler.  
-> It usually produces natural results on live-action content and is one of the preferred choices for real-world video sources.
-
-## 3. ArtCNN Series
-
-| Menu Name | Included Shader | Function | Recommended Content | Performance |
-| :--- | :--- | :--- | :--- | :--- |
-| **ArtCNN/16+SSim** | CfL_Prediction + ArtCNN_C4F16 + SSimSuperRes_RT | Chroma processing + luma upscale + post-processing | Anime / Live-action | Medium |
-| **ArtCNN/16+RAVU-ZOOM-R2** | CfL_Prediction + ArtCNN_C4F16 + ravu_zoom_r2 | Chroma processing + luma upscale + RAVU scaling | Anime / Live-action | Medium |
-| **ArtCNN/32+RAVU-ZOOM-R3** | CfL_Prediction + ArtCNN_C4F32 + ravu-zoom-ar-r3.hook | High-quality luma upscale + RAVU | Anime / Live-action | High |
-| **ArtCNN/32+RAVU-LITE-R4** | CfL_Prediction + ArtCNN_C4F32_DS + ravu-lite-ar-r4.hook | High-quality denoising upscale + lightweight RAVU | Anime / Live-action | High |
-
-> ArtCNN is a newer luma upscaler.  
-> C4F32 provides higher quality than C4F16 but requires more GPU resources. It is suitable for users who prioritize image quality and have a capable GPU.
+> FSRCNNX is a general-purpose CNN that performs naturally on live-action content and is one of the top choices for live-action sources. It includes `KrigBilateral` chroma upscaling.
 
 ---
 
-## 4. CuNNy Series
+### 3. ArtCNN Series
 
-| Menu Name | Included Shader | Function | Recommended Content | Performance |
+| Menu Name | Included Shaders | Function | Suitable Content | Performance |
 | :--- | :--- | :--- | :--- | :--- |
-| **CuNNy/faster** | CfL_Prediction + CuNNy-faster-DS | Extremely lightweight upscale | Anime | Low |
-| **CuNNy/fast** | CfL_Prediction + CuNNy-fast-DS | Lightweight upscale | Anime | Low |
-| **CuNNy/2x12** | CfL_Prediction + CuNNy-2x12-DS | Entry-level upscale | Anime | Low |
-| **CuNNy/3x12** | CfL_Prediction + CuNNy-3x12-DS | Low-end upscale | Anime | Medium |
-| **CuNNy/4x12** | CfL_Prediction + CuNNy-4x12-DS | Mid-low range upscale | Anime | Medium |
-| **CuNNy/4x16** | CfL_Prediction + CuNNy-4x16-DS | Balanced upscale | Anime | Medium |
-| **CuNNy/4x24** | CfL_Prediction + CuNNy-4x24-DS | Mid-high range upscale | Anime | High |
-| **CuNNy/4x32** | CfL_Prediction + CuNNy-4x32-DS | High-end upscale | Anime | High |
-| **CuNNy/8x32** | CfL_Prediction + CuNNy-8x32-DS | Maximum quality upscale | Anime | Extreme |
-| **dp4a Version** | Same as above, located in `CuNNy/dp4a/`, filenames contain `-Q` | Uses Vulkan dp4a instructions for acceleration | Anime | One level lower than standard version |
+| **ArtCNN/16** | ArtCNN_C4F16.glsl | Medium-quality luma upscaling | Anime / Live Action | Medium |
+| **ArtCNN/16DS** | ArtCNN_C4F16_DS.glsl | Denoise + medium-quality luma upscaling | Anime / Live Action (noisy) | Medium |
+| **ArtCNN/16DN** | ArtCNN_C4F16_DN.glsl | Strong denoise + medium-quality luma upscaling | Anime / Live Action (very noisy) | Medium |
+| **ArtCNN/32** | ArtCNN_C4F32.glsl | High-quality luma upscaling | Anime / Live Action | High |
+| **ArtCNN/32DS** | ArtCNN_C4F32_DS.glsl | Denoise + high-quality luma upscaling | Anime / Live Action (noisy) | High |
+| **ArtCNN/32DN** | ArtCNN_C4F32_DN.glsl | Strong denoise + high-quality luma upscaling | Anime / Live Action (very noisy) | High |
+| **ArtCNN/48** | ArtCNN_v0_C4F8.glsl | Very high-quality luma upscaling (larger model) | Anime / Live Action (High-end) | Very High |
+| **ArtCNN/48DS** | ArtCNN_v0_C4F8_DS.glsl | Denoise + very high-quality luma upscaling | Anime / Live Action (High-end) | Very High |
+| **ArtCNN/48DS_CMP** | ArtCNN_v0_C4F8_DS_CMP.glsl | Denoise + very high-quality + compression artifact repair | Anime / Live Action (High-end) | Very High |
 
-> CuNNy models are mainly trained for visual novels and anime content.  
-> Results on live-action footage may not be as good as FSRCNNX / ArtCNN.
-
-> **The dp4a version requires `vo=gpu-next` + `gpu-api=vulkan` and hardware support for dp4a.**
+> **Important**: The new ArtCNN menu items **no longer include `CfL_Prediction` chroma upscaling**. Users need to manually enable `CHROMA: CFL_RT` or `CHROMA: Krig` via the "Individual Shader Toggles".  
+> `C4F8` is a larger model with the best quality but extremely high performance cost; `C4F16` and `C4F32` are common choices.  
+> `_DS` means denoise + sharpen, `_DN` means stronger denoise, suitable for different sources.
 
 ---
 
-## 5. Individual Shader Options
+### 4. CuNNy Series
+
+| Menu Name | Included Shaders | Function | Suitable Content | Performance |
+| :--- | :--- | :--- | :--- | :--- |
+| **CuNNy/faster** | CuNNy-faster-DS.glsl | Extremely lightweight upscaling | Anime | Low |
+| **CuNNy/fast** | CuNNy-fast-DS.glsl | Lightweight upscaling | Anime | Low |
+| **CuNNy/2x12** | CuNNy-2x12-DS.glsl | Entry-level upscaling | Anime | Low |
+| **CuNNy/3x12** | CuNNy-3x12-DS.glsl | Low-end upscaling | Anime | Medium |
+| **CuNNy/4x12** | CuNNy-4x12-DS.glsl | Mid-low-end upscaling | Anime | Medium |
+| **CuNNy/4x16** | CuNNy-4x16-DS.glsl | Balanced upscaling | Anime | Medium |
+| **CuNNy/4x24** | CuNNy-4x24-DS.glsl | Mid-high-end upscaling | Anime | High |
+| **CuNNy/4x32** | CuNNy-4x32-DS.glsl | High-end upscaling | Anime | High |
+| **CuNNy/8x32** | CuNNy-8x32-DS.glsl | Ultimate upscaling | Anime | Very High |
+| **dp4a variants** | Same as above, path `CuNNy/dp4a/`, filenames with `-Q` | Accelerated via Vulkan dp4a instructions | Anime | One tier lower than same spec |
+
+> **Important**: The new CuNNy menu items **no longer include `CfL_Prediction` chroma upscaling**; chroma filters must be added manually.  
+> CuNNy is primarily trained on visual novels and anime; its effect on live-action may be inferior to FSRCNNX / ArtCNN.  
+> **The dp4a variants require `vo=gpu-next` + `gpu-api=vulkan` in `mpv.conf` and hardware support for dp4a.**
+
+---
+
+### 5. Individual Shader Toggles
 
 | Menu Name | Shader | Function | Performance |
 | :--- | :--- | :--- | :--- |
-| LUMA: NNEDI3 | nnedi3_nns128_win8x4 | Edge-directed luma upscaling | Medium |
-| LUMA: FSRCNNX | FSRCNNX_x2_16_0_4_1 | Luma upscaling | High |
-| SSimSuperRes_RT | SSimSuperRes_RT | Post-processing sharpening correction | Medium |
-| SSimDownscaler_RT | SSimDownscaler_RT | Downscaling (high → low resolution) | Medium |
-| CHROMA: CFL_RT | CfL_Prediction_RT | Chroma upscaling | Low |
-| AMD: FSR_EASU_RT | AMD_FSR_EASU_rgb_RT | AMD FSR upscaling | Low |
-| Anime4K: Reconstruction | Anime4K_Restore_CNN_M | Line reconstruction | Medium |
-| Anime4K: Upscaling | Anime4K_Upscale_GAN_x2_M | GAN-based upscaling | High |
-| OUTPUT: Adaptive Sharpen_RT | adaptive_sharpen_RT | Adaptive sharpening | Low |
+| LUMA: NNEDI3/x4 | nnedi3_nns128_win8x4.glsl | Edge-directed luma upscaling | Medium |
+| LUMA: NNEDI3/x6 | nnedi3_nns128_win8x6.glsl | Higher-quality edge-directed luma upscaling | High |
+| LUMA: FSRCNNX/2x16 | FSRCNNX_x2_16_0_4_1.glsl | Luma upscaling | High |
+| LUMA: RAVU-ZOOM-R2 | ravu_zoom_r2.glsl | RAVU luma scaling | Medium |
+| LUMA: RAVU-ZOOM-R3 | ravu-zoom-ar-r3.hook | RAVU luma scaling (higher quality) | Medium |
+| LUMA: RAVU-LITE-R4 | ravu-lite-ar-r4.hook | RAVU lightweight luma scaling | Low |
+| SSimSuperRes_RT | SSimSuperRes_RT.glsl | Post-process sharpening correction | Medium |
+| SSimDownscaler_RT | SSimDownscaler_RT.glsl | Downscaling (high → low) | Medium |
+| CHROMA: CFL_RT | CfL_Prediction_RT.glsl | Chroma upscaling | Low |
+| CHROMA: Krig | KrigBilateral.glsl | Chroma upscaling | Low |
+| AMD: FSR_EASU_RT | AMD_FSR_EASU_rgb_RT.glsl | AMD FSR upscaling (EASU) | Low |
+| AMD: FSR_RGB_RT | AMD_FSR_rgb_RT.glsl | AMD FSR upscaling (RGB) | Low |
+| Anime4K: Restore | Anime4K_Restore_CNN_M.glsl | Line restoration | Medium |
+| Anime4K: Upscale | Anime4K_Upscale_GAN_x2_M.glsl | GAN upscaling | High |
+| OUTPUT: Adaptive Sharpen_RT | adaptive_sharpen_RT.glsl | Adaptive sharpening | Low |
 
----
+> These toggles can be switched individually to fine-tune or stack onto existing combinations. In particular, **CHROMA: CFL_RT** and **CHROMA: Krig** must now be enabled manually to get chroma upscaling.
 
 
 # 3. Performance Usage Summary
