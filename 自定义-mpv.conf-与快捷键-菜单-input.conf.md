@@ -18,6 +18,22 @@ script-opts-append = "modernz-seekbarbg_color=#077d55"
 - 这样就可以改变modernZ的配置：`script-opts-append = modernz-layout=mini` 就是改变 modernz.conf 中 layout 的值
 - 语法：`script-opts-append = <脚本>-<脚本的选项>=<值> `  这样可以修改 script-opts/文件夹下任何配置的值
 - 再比如：`script-opts-append = uosc_danmaku-fontsize=40`  这个就修改了 `uosc_danmaku.conf` 配置中的 fontsize 的值
+--- 
+一套 modernZ主题/主要颜色，`custom-opts.conf` 文件内容示例：
+```
+# 进度条颜色
+script-opts-append = "modernz-seekbarfg_color=#00AEEC"
+# 剩余进度条的颜色
+script-opts-append = "modernz-seekbarbg_color=#999999"
+# 进度条缓存颜色
+script-opts-append = "modernz-seekbar_cache_color=#FF6699"
+#  进度条滑块的颜色
+script-opts-append = "modernz-seek_handle_color=#0083B5"
+# 绘制在进度条滑块内边框颜色 
+script-opts-append = "modernz-seek_handle_border_color=#076792"
+# 鼠标悬停在按钮上的颜色
+script-opts-append = "modernz-hover_effect_color=#FF6699"
+```
 
 ## 自定义快捷键/菜单（input.conf）
 > - 方案如下：
