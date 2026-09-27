@@ -23,3 +23,6 @@ script-opts-append = modernz-seekbarbg_color=077d55
 1. To add or modify keybindings or menu items, create a new file named `custom-input.conf` in the same directory as `input.conf`. Add or edit your keybindings and menu items there, using the same syntax as `input.conf`. 
 2. After making changes, right-click within the player and select **Tools > Merge Custom Shortcuts/Menus**; restart the player for the changes to take effect.
 3. The purpose of this approach is to avoid having your custom additions or modifications overwritten during an update, which would happen if you edited `input.conf` directly.
+
+### Some Tips
+> [Issue #19](https://github.com/akFace/mpv.config/issues/19#issuecomment-5856332146) How do I remove existing menu items and keybindings? Without directly editing `input.conf`, there is no way to comment them out.
