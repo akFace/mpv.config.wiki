@@ -12,8 +12,8 @@
 volume=80
 # 修改默认 modernz 配置
 script-opts-append = modernz-layout=mini
-script-opts-append = modernz-seekbarfg_color=cd0b9b
-script-opts-append = modernz-seekbarbg_color=077d55
+script-opts-append = "modernz-seekbarfg_color=#cd0b9b"
+script-opts-append = "modernz-seekbarbg_color=#077d55"
 ```
 - 这样就可以改变modernZ的配置：`script-opts-append = modernz-layout=mini` 就是改变 modernz.conf 中 layout 的值
 - 语法：`script-opts-append = <脚本>-<脚本的选项>=<值> `  这样可以修改 script-opts/文件夹下任何配置的值
