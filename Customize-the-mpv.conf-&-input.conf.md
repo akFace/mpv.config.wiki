@@ -12,8 +12,8 @@ Add your custom settings, for example:
 volume=80
 # Modify default modernz configuration
 script-opts-append = modernz-layout=mini
-script-opts-append = modernz-seekbarfg_color=cd0b9b
-script-opts-append = modernz-seekbarbg_color=077d55
+script-opts-append = "modernz-seekbarfg_color=#cd0b9b"
+script-opts-append = "modernz-seekbarbg_color=#077d55"
 ```
 - This allows you to change modernZ settings; for instance, `script-opts-append = modernz-layout=mini` changes the `layout` value defined in `modernz.conf`.
 - Syntax: `script-opts-append = <script>-<script_option>=<value>`. This enables you to modify values ​​for any configuration within the `script-opts/` folder.
