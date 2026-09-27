@@ -24,3 +24,33 @@ script-opts-append = modernz-seekbarbg_color=077d55
 1. 若要增加或者修改快捷键/菜单，请在 input.conf 文件同目录下，新建文件并重命名为：custom-input.conf，然后在里边增加或修改快捷键/菜单，写法和 input.conf 保持一致。
 2. 修改完后请在播放器中，按右键：工具 > 合并自定义快捷键/菜单  合并后重启播放器生效
 3. 这样做的目的是避免直接修改 input.conf 导致更新覆盖，丢失了自己新增/修改的内容。
+
+### 一些技巧
+> [issues：#19](https://github.com/akFace/mpv.config/issues/19#issuecomment-5856332146) 怎么去除已有菜单项和快捷键？不直接编辑input.conf，就无法注释了。
+
+在 `custom-input.conf` 里，**没有办法“删除”`input.conf` 里的某条绑定**，但你完全可以用**重新绑定同一个键**来达到“覆盖”的效果。
+
+### ✅ 做法：用同一个键重新绑定
+
+比如 `input.conf` 里有：
+
+```conf
+Ctrl+s   stop    #menu: 回放 > 停止
+```
+
+你想在 `custom-input.conf` 里把它“去掉”，就写：
+
+```conf
+Ctrl+s   ignore
+```
+
+合并后，`input.conf` 里 `Ctrl+s` 那行会被替换成 `Ctrl+s ignore`，这个键就什么都不做了。
+
+### 📋 各种“删除”场景的写法
+
+| 想达到的效果 | 在 custom-input.conf 里写 |
+|---|---|
+| 让某个键完全失效 | `Ctrl+s  ignore` |
+| 让某个键在菜单里消失 | `Ctrl+s  ignore`（不带 `#menu:` 注释，合并后菜单项也一并被替换掉） |
+| 让某个键改成执行别的命令 | `Ctrl+s  你的新命令` |
+| 让某个键在特定条件下失效 | `Ctrl+s  ignore  #@state=(...)`（但通常不需要这么绕） |
