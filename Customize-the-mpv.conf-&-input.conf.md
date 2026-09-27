@@ -1,3 +1,5 @@
+> [!TIP]
+> How can I customize the configuration ( mpv.conf ) and keybindings menus ( input.conf ) so that they remain unaffected when overwriting files during a version update?
 ## Custom Configuration (mpv.conf)
 > - To ensure custom settings remain intact when updating the configuration file, you need a way to modify configurations without altering the original `mpv.conf` or specific `script-opts/xxx.conf` files.
 > - [Related issue](https://github.com/akFace/mpv.config/issues/19); the solution is as follows:
