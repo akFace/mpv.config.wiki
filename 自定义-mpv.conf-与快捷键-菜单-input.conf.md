@@ -1,3 +1,5 @@
+> [!TIP]
+> 如何自定义配置（mpv.conf）与快捷键 菜单（input.conf），在更新版本时直接覆盖不受影响？
 ## 自定义配置（mpv.conf）
 > - 为了达到在更新版本时直接覆盖不受影响，需要在不修改 mpv.conf 和任意`script-opts/xxx.conf` 的配置项的情况下改变其中的内容
 > - [相关 issue](https://github.com/akFace/mpv.config/issues/19)， 方案如下：
