@@ -3,6 +3,9 @@
 ### 如何自定义配置（mpv.conf）与快捷键 菜单（input.conf），在更新版本时直接覆盖不受影响？
 > [查看教程](https://github.com/akFace/mpv.config/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89-mpv.conf-%E4%B8%8E%E5%BF%AB%E6%8D%B7%E9%94%AE-%E8%8F%9C%E5%8D%95-input.conf)
 
+--- 
+### [Shader Video Filter Selection Guide](https://github.com/akFace/mpv.config/wiki/Shader---Video-Filter-Selection-Guide)
+
 ### How can I customize the configuration ( mpv.conf ) and keybindings menus ( input.conf ) so that they remain unaffected when overwriting files during a version update?
 > [View >> Customize the mpv.conf & input.conf](https://github.com/akFace/mpv.config/wiki/Customize-the-mpv.conf-&-input.conf)
-### [Shader Video Filter Selection Guide](https://github.com/akFace/mpv.config/wiki/Shader---Video-Filter-Selection-Guide)
+
