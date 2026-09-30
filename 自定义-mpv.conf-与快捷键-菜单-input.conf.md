@@ -1,3 +1,5 @@
+### 📢 [English](https://github.com/akFace/mpv.config/wiki/Customize-the-mpv.conf-&-input.conf)
+
 > [!TIP]
 > 如何自定义配置（mpv.conf）与快捷键 菜单（input.conf），在更新版本时直接覆盖不受影响？
 ## 自定义配置（mpv.conf）
