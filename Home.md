@@ -12,4 +12,5 @@
 
 ### 📣 How can I customize the configuration ( mpv.conf ) and keybindings menus ( input.conf ) so that they remain unaffected when overwriting files during a version update?
 > [View >> Customize the mpv.conf & input.conf](https://github.com/akFace/mpv.config/wiki/Customize-the-mpv.conf-&-input.conf)
+### [How to add a localized language?](https://github.com/akFace/mpv.config/wiki/How-to-add-a-localized-language%3F)
 
