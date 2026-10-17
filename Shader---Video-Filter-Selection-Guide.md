@@ -1,3 +1,8 @@
+# Documentation has been moved here ⇣
+- [https://mpvconfig.github.io/docs/en/shaders](https://mpvconfig.github.io/docs/en/shaders.html)
+- Old documents will no longer be updated
+
+--- 
 
 # Shader / Video Filter Selection Guide
 
